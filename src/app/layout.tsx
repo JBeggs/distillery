@@ -76,11 +76,8 @@ export async function generateMetadata(): Promise<Metadata> {
       ...(metadataBase ? { metadataBase } : {}),
       title,
       description: company.description,
+      // `/favicon.ico` is served from `src/app/favicon.ico` (App Router file convention).
       icons: {
-        icon: [
-          { url: '/favicon.svg', type: 'image/svg+xml' },
-          { url: '/favicon.png', sizes: '32x32', type: 'image/png' },
-        ],
         apple: '/apple-touch-icon.png',
       },
       openGraph: {
@@ -101,11 +98,8 @@ export async function generateMetadata(): Promise<Metadata> {
       ...(metadataBase ? { metadataBase } : {}),
       title: 'Your Store',
       description: 'Discover our collection.',
+      // `/favicon.ico` is served from `src/app/favicon.ico` (App Router file convention).
       icons: {
-        icon: [
-          { url: '/favicon.svg', type: 'image/svg+xml' },
-          { url: '/favicon.png', sizes: '32x32', type: 'image/png' },
-        ],
         apple: '/apple-touch-icon.png',
       },
     }

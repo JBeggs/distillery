@@ -39,9 +39,14 @@ function drfErrorToMessage(value: unknown, fallback: string): string {
 /** Use in catch blocks so API/network errors always produce a visible toast message. */
 export function getApiErrorMessage(error: unknown, fallback = 'Something went wrong'): string {
   if (error instanceof Error && error.message) return error.message
-  if (error && typeof error === 'object' && 'message' in error) {
-    const s = drfErrorToMessage((error as ApiError).message, '')
-    if (s) return s
+  if (error && typeof error === 'object') {
+    const o = error as { message?: unknown; details?: unknown }
+    const fromMsg = drfErrorToMessage(o.message, '')
+    if (fromMsg) return fromMsg
+    if (o.details && typeof o.details === 'object') {
+      const fromDetails = drfErrorToMessage(o.details, '')
+      if (fromDetails) return fromDetails
+    }
   }
   if (typeof error === 'string' && error.trim()) return error
   return fallback

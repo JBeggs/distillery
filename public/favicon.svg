@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Distillery">
-  <defs>
-    <linearGradient id="d" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3d2914"/>
-      <stop offset="100%" stop-color="#1a0f08"/>
-    </linearGradient>
-  </defs>
-  <rect width="32" height="32" rx="7" fill="url(#d)"/>
-  <ellipse cx="16" cy="22" rx="9" ry="6" fill="#6b4423" opacity="0.9"/>
-  <rect x="11" y="8" width="10" height="14" rx="1" fill="#c9a063"/>
-  <rect x="13" y="5" width="6" height="4" rx="1" fill="#8b7355"/>
-  <path d="M14 10h4M14 13h4M14 16h3" stroke="#5c3d1e" stroke-width="0.8" stroke-linecap="round"/>
-  <circle cx="22" cy="12" r="2" fill="#d4a574" opacity="0.95"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="">
+  <rect width="32" height="32" fill="#1a1612" rx="6"/>
+  <!-- Pot still body (onion shape) -->
+  <ellipse cx="13" cy="20" rx="7" ry="8" fill="#b87333"/>
+  <!-- Still neck / column -->
+  <rect x="10.5" y="9" width="5" height="5" rx="1" fill="#b87333"/>
+  <!-- Swan neck arm curving right -->
+  <path d="M 15.5 11 Q 22 8 24 14" fill="none" stroke="#c9a06c" stroke-width="2" stroke-linecap="round"/>
+  <!-- Amber glow window on still body -->
+  <circle cx="13" cy="20" r="3.2" fill="#d4912a" opacity="0.9"/>
+  <circle cx="13" cy="20" r="2"   fill="#f5c842" opacity="0.6"/>
+  <!-- Drip from lyne arm -->
+  <circle cx="24.2" cy="16" r="1.2" fill="#d4912a"/>
 </svg>

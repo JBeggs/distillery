@@ -63,6 +63,8 @@ button,
   --color-bg: 26 22 18;
   --color-surface: 40 34 29;
   --color-surface-raised: 55 47 40;
+  /* Copper-flame glow for hover highlights */
+  --color-accent-warm: 212 145 42;
   --color-text: 245 240 232;
   --color-text-muted: 186 168 148;
   --color-text-inverse: 255 255 255;
@@ -97,6 +99,7 @@ button,
   --color-bg: 248 246 242;
   --color-surface: 255 255 255;
   --color-surface-raised: 241 238 232;
+  --color-accent-warm: 180 83 9;
   --color-text: 28 28 28;
   --color-text-muted: 100 100 100;
   --color-text-inverse: 255 255 255;
@@ -137,6 +140,7 @@ button,
   --color-bg: 244 241 234;
   --color-surface: 255 255 255;
   --color-surface-raised: 235 239 232;
+  --color-accent-warm: 197 154 79;
   --color-text: 35 45 38;
   --color-text-muted: 90 108 95;
   --color-text-inverse: 255 255 255;

@@ -31,6 +31,7 @@ module.exports = {
         primary: {
           DEFAULT: rgbVar('--color-primary'),
           hover: rgbVar('--color-primary-hover'),
+          fg: rgbVar('--color-primary-fg'),
         },
         secondary: rgbVar('--color-secondary'),
         accent: rgbVar('--color-accent'),

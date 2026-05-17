@@ -296,19 +296,33 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                 ? 'bg-vintage-primary'
                 : 'products-header-gradient'
 
+  const heroTitleClass =
+    headerBg === 'products-header-gradient'
+      ? 'text-on-dark'
+      : headerBg === 'bg-vintage-primary' || headerBg === 'bg-modern-primary'
+        ? 'text-primary-fg'
+        : 'text-text-inverse'
+
+  const heroSubtitleClass =
+    headerBg === 'products-header-gradient'
+      ? 'text-on-dark-muted'
+      : headerBg === 'bg-vintage-primary' || headerBg === 'bg-modern-primary'
+        ? 'text-primary-fg/90'
+        : 'text-text-inverse/90'
+
   return (
     <div className="min-h-screen bg-vintage-background" data-cy="products-section">
       <PageHero pageSlug="products" fallback={null} />
       <AdminActions />
 
-      <section className={`py-12 ${headerBg} text-white`}>
+      <section className={`py-12 ${headerBg}`}>
         <div className="container-wide">
-          <h1 className="text-3xl md:text-4xl font-bold font-playfair mb-2">{title}</h1>
-          <p className="text-lg opacity-90">{subtitle}</p>
+          <h1 className={`text-3xl md:text-4xl font-bold font-playfair mb-2 ${heroTitleClass}`}>{title}</h1>
+          <p className={`text-lg ${heroSubtitleClass}`}>{subtitle}</p>
         </div>
       </section>
 
-      <section className="py-6 bg-white border-b border-gray-200">
+      <section className="py-6 bg-surface border-b border-border-default">
         <div className="container-wide">
           <div className="flex flex-col gap-4">
             <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
@@ -339,11 +353,11 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                   name="search"
                   placeholder="Search by name or SKU..."
                   defaultValue={params.search}
-                  className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-vintage-primary focus:border-vintage-primary text-text"
+                  className="form-input w-full pl-10 pr-4 py-2.5 rounded-lg"
                 />
               </form>
 
-              <Suspense fallback={<div className="h-10 w-32 bg-gray-100 rounded-lg animate-pulse" />}>
+              <Suspense fallback={<div className="h-10 w-32 bg-surface-raised border border-border-default rounded-lg animate-pulse" />}>
                 <ProductsSortSelect currentSort={params.sort || ''} />
               </Suspense>
             </div>
@@ -361,11 +375,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                   <div className="flex flex-wrap gap-2">
                     <Link
                       href={hrefForShelf(null, params.sort)}
-                      className={`px-4 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-1 ${
-                        isAllShelves
-                          ? 'bg-vintage-primary text-white'
-                          : 'bg-surface-raised text-text border border-border-default hover:bg-accent-warm/12 hover:border-accent-warm/35'
-                      }`}
+                      className={`chip-filter ${isAllShelves ? 'chip-filter--active' : 'chip-filter--inactive'}`}
                     >
                       All
                     </Link>
@@ -375,11 +385,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                         <Link
                           key={shelf.id}
                           href={hrefForShelf(shelf, params.sort)}
-                          className={`px-4 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-1 ${
-                            active
-                              ? 'bg-vintage-primary text-white'
-                              : 'bg-surface-raised text-text border border-border-default hover:bg-accent-warm/12 hover:border-accent-warm/35'
-                          }`}
+                          className={`chip-filter ${active ? 'chip-filter--active' : 'chip-filter--inactive'}`}
                         >
                           <ShelfChipIcon name={shelf.icon} />
                           {shelf.label}
@@ -387,7 +393,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                       )
                     })}
                     {isSupplierGroup && (
-                      <span className="px-4 py-2 rounded-full text-sm font-medium bg-slate-700 text-white flex items-center gap-1">
+                      <span className="chip-filter chip-filter--meta">
                         <Truck className="w-4 h-4" />
                         {params.supplier_slug}
                       </span>
@@ -421,11 +427,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                             supplier_slug: null,
                             delivery_group: null,
                           })}
-                          className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                            isCatActive
-                              ? 'bg-vintage-primary text-white'
-                              : 'bg-surface-raised text-text border border-border-default hover:bg-accent-warm/12 hover:border-accent-warm/35'
-                          }`}
+                          className={`chip-filter ${isCatActive ? 'chip-filter--active' : 'chip-filter--inactive'}`}
                         >
                           {cat.name}
                         </Link>

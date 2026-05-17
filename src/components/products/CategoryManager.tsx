@@ -81,17 +81,17 @@ export default function CategoryManager({ onClose }: CategoryManagerProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
-        <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+      <div className="card shadow-2xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
+        <div className="p-6 border-b border-border-default flex items-center justify-between">
           <h2 className="text-xl font-bold font-playfair text-text">Manage Categories</h2>
           <button onClick={onClose} className="text-text-muted hover:text-text transition-colors">
             <X className="w-6 h-6" />
           </button>
         </div>
 
-        <div className="p-6 overflow-y-auto flex-1">
+        <div className="p-6 overflow-y-auto flex-1 bg-surface">
           <form onSubmit={handleAddCategory} className="mb-8">
-            <label className="form-label text-xs uppercase tracking-wider font-bold text-text-light mb-2 block">
+            <label className="form-label text-xs uppercase tracking-wider font-bold text-text-muted mb-2 block">
               Add New Category
             </label>
             <div className="flex gap-2">
@@ -100,7 +100,7 @@ export default function CategoryManager({ onClose }: CategoryManagerProps) {
                 value={newCategoryName}
                 onChange={(e) => setNewCategoryName(e.target.value)}
                 placeholder="Category name..."
-                className="form-input flex-1 py-2 px-3 bg-gray-50 border-gray-200 focus:bg-white focus:ring-vintage-primary/10"
+                className="form-input flex-1 py-2 px-3"
                 disabled={isAdding}
               />
               <button
@@ -114,21 +114,24 @@ export default function CategoryManager({ onClose }: CategoryManagerProps) {
           </form>
 
           <div className="space-y-3">
-            <label className="form-label text-xs uppercase tracking-wider font-bold text-text-light mb-2 block">
+            <label className="form-label text-xs uppercase tracking-wider font-bold text-text-muted mb-2 block">
               Existing Categories
             </label>
             {loading ? (
               <div className="flex justify-center py-8">
-                <Loader2 className="w-8 h-8 animate-spin text-vintage-primary opacity-50" />
+                <Loader2 className="w-8 h-8 animate-spin text-primary opacity-50" />
               </div>
             ) : categories.length > 0 ? (
               <div className="space-y-2">
                 {categories.map((category) => (
-                  <div key={category.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-100 group hover:border-vintage-primary/20 transition-all">
+                  <div
+                    key={category.id}
+                    className="flex items-center justify-between p-3 bg-surface-raised rounded-lg border border-border-default group hover:border-primary/20 transition-all"
+                  >
                     <span className="font-medium text-text">{category.name}</span>
                     <button
                       onClick={() => handleDeleteCategory(category.id)}
-                      className="text-text-muted hover:text-vintage-accent transition-colors opacity-0 group-hover:opacity-100"
+                      className="text-text-muted hover:text-accent transition-colors opacity-0 group-hover:opacity-100"
                       title="Delete category"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -142,7 +145,7 @@ export default function CategoryManager({ onClose }: CategoryManagerProps) {
           </div>
         </div>
 
-        <div className="p-6 border-t border-gray-100 bg-gray-50 text-right">
+        <div className="p-6 border-t border-border-default bg-surface-raised text-right">
           <button onClick={onClose} className="btn btn-secondary px-6">
             Close
           </button>

@@ -52,7 +52,7 @@ export default function EditProductPage() {
 
   if (authLoading || !isAuthorized || loading) {
     return (
-      <div className="min-h-screen bg-vintage-background flex items-center justify-center">
+      <div className="min-h-screen bg-bg flex items-center justify-center">
         <Loader2 className="w-10 h-10 animate-spin text-vintage-primary opacity-50" />
       </div>
     )
@@ -60,7 +60,7 @@ export default function EditProductPage() {
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-vintage-background flex flex-col items-center justify-center p-4 text-center">
+      <div className="min-h-screen bg-bg flex flex-col items-center justify-center p-4 text-center">
         <AlertCircle className="w-16 h-16 text-text-muted mb-4 opacity-20" />
         <h2 className="text-2xl font-bold font-playfair text-text mb-2">Product Not Found</h2>
         <p className="text-text-muted mb-6">The product you are trying to edit could not be found or has been deleted.</p>
@@ -72,10 +72,10 @@ export default function EditProductPage() {
   }
 
   return (
-    <div className="min-h-screen bg-vintage-background">
-      <div className="bg-white border-b border-gray-200 sticky top-0 z-30">
+    <div className="min-h-screen bg-bg">
+      <div className="admin-shell-bar">
         <div className="container-wide py-4 flex items-center gap-4">
-          <Link href="/admin/inventory" className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+          <Link href="/admin/inventory" className="p-2 hover:bg-surface-raised rounded-full transition-colors">
             <ArrowLeft className="w-6 h-6 text-text-light" />
           </Link>
           <div>
@@ -88,7 +88,7 @@ export default function EditProductPage() {
       </div>
 
       <div className="container-narrow py-8">
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100">
+        <div className="admin-panel rounded-2xl shadow-xl">
           <ProductForm 
             product={product}
             onClose={() => router.push('/admin/inventory')} 

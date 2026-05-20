@@ -460,7 +460,7 @@ export default function ProfilePage() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-vintage-background flex items-center justify-center">
+      <div className="min-h-screen bg-bg flex items-center justify-center">
         <Loader2 className="w-10 h-10 animate-spin text-vintage-primary" />
       </div>
     )
@@ -470,7 +470,7 @@ export default function ProfilePage() {
     return (
       <div className="min-h-screen bg-vintage-background flex items-center justify-center p-4">
         <div className="card p-8 text-center max-w-md w-full space-y-6">
-          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 bg-surface-raised rounded-full flex items-center justify-center mx-auto">
             <User className="w-8 h-8 text-text-muted" />
           </div>
           <h1 className="text-2xl font-bold font-playfair">Please Sign In</h1>
@@ -484,7 +484,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-vintage-background py-12">
+    <div className="min-h-screen bg-bg py-12">
       <div className="container-wide">
         {/* Header */}
         <div className="flex items-center gap-4 mb-8">
@@ -513,7 +513,7 @@ export default function ProfilePage() {
         </div>
 
         {/* Tab bar */}
-        <div className="flex flex-wrap gap-1 mb-6 border-b border-gray-200">
+        <div className="flex flex-wrap gap-1 mb-6 border-b border-border-default">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -522,7 +522,7 @@ export default function ProfilePage() {
               className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 -mb-px transition-colors ${
                 activeTab === tab.id
                   ? 'border-vintage-primary text-vintage-primary'
-                  : 'border-transparent text-text-muted hover:text-text hover:border-gray-300'
+                  : 'border-transparent text-text-muted hover:text-text hover:border-border-default'
               }`}
             >
               {tab.icon}
@@ -676,7 +676,7 @@ export default function ProfilePage() {
                 </button>
               </form>
 
-              <div className="mt-8 pt-6 border-t border-gray-100 space-y-4">
+              <div className="mt-8 pt-6 border-t border-border-default space-y-4">
                 <div className="flex items-center gap-3 text-sm text-text-light">
                   <Calendar className="w-4 h-4" />
                   <span>Joined {profile?.created_at ? new Date(profile.created_at).toLocaleDateString() : '—'}</span>
@@ -702,7 +702,7 @@ export default function ProfilePage() {
                     <Link
                       key={order.id}
                       href={`/profile/orders/${order.id}`}
-                      className="block border border-gray-100 rounded-xl p-4 hover:border-vintage-primary/30 transition-all group"
+                      className="block border border-border-default rounded-xl p-4 hover:border-vintage-primary/30 transition-all group"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-4">
                         <div className="space-y-1">
@@ -729,7 +729,7 @@ export default function ProfilePage() {
                 </div>
               ) : (
                 <div className="text-center py-12 space-y-4">
-                  <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto text-gray-200">
+                  <div className="w-16 h-16 bg-surface-raised rounded-full flex items-center justify-center mx-auto text-text-muted">
                     <Package className="w-8 h-8" />
                   </div>
                   <p className="text-text-muted">You haven&apos;t placed any orders yet.</p>
@@ -764,7 +764,7 @@ export default function ProfilePage() {
                         <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Company Logo</label>
                         <div className="flex flex-wrap items-center gap-4">
                           {companyForm.logo && (
-                            <img src={companyForm.logo} alt="Logo" className="w-16 h-16 rounded object-contain border border-gray-200" />
+                            <img src={companyForm.logo} alt="Logo" className="w-16 h-16 rounded object-contain border border-border-default" />
                           )}
                           <label className="btn btn-secondary cursor-pointer flex items-center gap-2">
                             {uploadingLogo ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Upload'}
@@ -928,7 +928,7 @@ export default function ProfilePage() {
                           ))}
                         </div>
                       </div>
-                      <div className="space-y-4 pt-4 border-t border-gray-100">
+                      <div className="space-y-4 pt-4 border-t border-border-default">
                         <h4 className="text-xs font-bold uppercase tracking-widest text-text-muted">SEO</h4>
                         <div className="space-y-1">
                           <label className="text-xs font-bold uppercase tracking-widest text-text-muted">SEO Title</label>
@@ -960,7 +960,7 @@ export default function ProfilePage() {
                           />
                         </div>
                       </div>
-                      <div className="space-y-4 pt-4 border-t border-gray-100">
+                      <div className="space-y-4 pt-4 border-t border-border-default">
                         <h4 className="text-xs font-bold uppercase tracking-widest text-text-muted">Analytics</h4>
                         <div className="space-y-1">
                           <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Google Analytics ID</label>

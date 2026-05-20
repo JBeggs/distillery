@@ -70,7 +70,7 @@ function MultiSelectGroup({
     <div>
       <p className="text-xs font-bold uppercase tracking-widest text-text-muted mb-1">{label}</p>
       <p className="text-sm text-text-muted mb-2">{hint}</p>
-      <div className="max-h-40 overflow-y-auto rounded-lg border border-border bg-surface-raised p-3 space-y-2">
+      <div className="max-h-40 overflow-y-auto rounded-lg border border-border-default bg-surface-raised p-3 space-y-2">
         {options.map((opt) => (
           <label
             key={opt.id}
@@ -80,7 +80,7 @@ function MultiSelectGroup({
               type="checkbox"
               checked={selected.includes(opt.id)}
               onChange={() => toggle(opt.id)}
-              className="rounded border-border"
+              className="rounded border-border-default"
             />
             <span>{opt.label}</span>
           </label>
@@ -149,7 +149,7 @@ export default function ArticleDisplaySettingsForm() {
         ? articlesData
         : (articlesData as { results?: unknown[] })?.results || []
     }
-    setAuthors(buildAuthorOptionsFromArticles(articles as Parameters<typeof buildAuthorOptionsFromArticles>[0]))
+    setAuthors(buildAuthorOptionsFromArticles(articles as ArticleAuthorFields[]))
 
     const settingsArr = Array.isArray(settingsRaw)
       ? settingsRaw
@@ -264,7 +264,7 @@ export default function ArticleDisplaySettingsForm() {
   return (
     <form onSubmit={handleSave} className="card p-6 space-y-6">
       <div>
-        <h2 className="text-lg font-bold font-playfair text-text flex items-center gap-2">
+        <h2 className="text-lg font-bold font-heading text-text flex items-center gap-2">
           <Newspaper className="w-5 h-5 opacity-70" />
           Article display
         </h2>
@@ -274,7 +274,7 @@ export default function ArticleDisplaySettingsForm() {
         </p>
       </div>
 
-      <div className="space-y-4 border-t border-border pt-6">
+      <div className="space-y-4 border-t border-border-default pt-6">
         <h3 className="text-sm font-bold uppercase tracking-widest text-text">Articles page</h3>
         <div className="grid md:grid-cols-2 gap-6">
           <MultiSelectGroup
@@ -294,14 +294,14 @@ export default function ArticleDisplaySettingsForm() {
         </div>
       </div>
 
-      <div className="space-y-4 border-t border-border pt-6">
+      <div className="space-y-4 border-t border-border-default pt-6">
         <h3 className="text-sm font-bold uppercase tracking-widest text-text">Home page</h3>
         <label className="flex items-center gap-2 text-sm text-text cursor-pointer">
           <input
             type="checkbox"
             checked={homeEnabled}
             onChange={(e) => setHomeEnabled(e.target.checked)}
-            className="rounded border-border text-forest-primary focus:ring-forest-primary/30"
+            className="rounded border-border-default text-primary focus:ring-primary/30"
           />
           <span>Show article section on the home page</span>
         </label>

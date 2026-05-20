@@ -205,20 +205,20 @@ export default function AdminOrdersPage() {
 
   if (authLoading || !isAuthorized) {
     return (
-      <div className="min-h-screen bg-vintage-background flex items-center justify-center">
+      <div className="min-h-screen bg-bg flex items-center justify-center">
         <Loader2 className="w-10 h-10 animate-spin text-vintage-primary opacity-50" />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-vintage-background pb-20">
+    <div className="min-h-screen bg-bg pb-20">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 sticky top-0 z-30">
+      <div className="admin-shell-bar">
         <div className="container-wide py-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <Link href="/admin/inventory" className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+              <Link href="/admin/inventory" className="p-2 hover:bg-surface-raised rounded-full transition-colors">
                 <ArrowLeft className="w-6 h-6 text-text-light" />
               </Link>
               <div>
@@ -229,7 +229,7 @@ export default function AdminOrdersPage() {
           </div>
 
           {/* Filters */}
-          <div className="bg-gray-50 border-t border-gray-100 mt-4 -mx-4 px-4 py-3">
+          <div className="admin-toolbar mt-4 -mx-4 px-4 py-3">
             <div className="flex flex-col md:flex-row items-center gap-4">
               <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 w-full md:w-auto">
                 <Filter className="w-4 h-4 text-text-muted flex-shrink-0" />
@@ -241,7 +241,7 @@ export default function AdminOrdersPage() {
                       className={`min-h-[44px] px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap flex-shrink-0 ${
                         statusFromUrl === status
                           ? 'bg-vintage-primary text-white'
-                          : 'bg-white text-text-muted border border-gray-200 hover:border-vintage-primary/30'
+                          : 'bg-surface text-text-muted border border-border-default hover:border-vintage-primary/30'
                       }`}
                     >
                       {status}
@@ -249,7 +249,7 @@ export default function AdminOrdersPage() {
                   ))}
                 </div>
               </div>
-              <div className="hidden lg:flex items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-text-muted border-l border-gray-200 pl-4">
+              <div className="hidden lg:flex items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-text-muted border-l border-border-default pl-4">
                 <div className="flex flex-col items-center">
                   <span className="text-text text-sm">{counts.total}</span>
                   <span>Total</span>
@@ -289,7 +289,7 @@ export default function AdminOrdersPage() {
             {orders.map((order) => (
               <div
                 key={order.id}
-                className="flex items-center gap-3 p-3 bg-white border border-gray-100 rounded-xl hover:border-vintage-primary/30 hover:shadow-md transition-all group relative overflow-hidden"
+                className="flex items-center gap-3 p-3 admin-panel hover:border-vintage-primary/30 hover:shadow-md transition-all group relative overflow-hidden"
               >
                 {/* Status indicator stripe */}
                 <div
@@ -302,7 +302,7 @@ export default function AdminOrdersPage() {
                   }`}
                 />
                 {/* Thumbnail */}
-                <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gray-50 rounded-lg overflow-hidden border border-gray-100 flex-shrink-0 shadow-inner">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 bg-surface-raised rounded-lg overflow-hidden border border-border-default flex-shrink-0 shadow-inner">
                   {getFirstItemImage(order) ? (
                     <img src={getFirstItemImage(order)} alt="" className="w-full h-full object-cover" />
                   ) : (
@@ -341,7 +341,7 @@ export default function AdminOrdersPage() {
                   </div>
                 </div>
                 {/* Actions */}
-                <div className="flex flex-col sm:flex-row items-center gap-2 sm:border-l sm:border-gray-100 sm:pl-3">
+                <div className="flex flex-col sm:flex-row items-center gap-2 sm:border-l sm:border-border-default sm:pl-3">
                   <div className="text-right sm:mr-2">
                     <p className="text-[10px] font-bold uppercase text-text-muted">Total</p>
                     <p className="font-bold text-text">R{Number(order.total).toFixed(2)}</p>

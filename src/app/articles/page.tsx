@@ -83,7 +83,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
       </section>
 
       {/* Category Filter & Search */}
-      <section className="border-b border-vintage-primary/10 py-6 bg-white/50">
+      <section className="border-b border-vintage-primary/10 py-6 bg-surface/80">
         <div className="container-wide">
           {/* Search */}
           <form action="/articles" method="GET" className="mb-4">
@@ -95,7 +95,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
                 name="search"
                 defaultValue={search}
                 placeholder="Search articles..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-vintage-primary/20 bg-white text-text focus:outline-none focus:ring-2 focus:ring-vintage-primary/30 focus:border-vintage-primary"
+                className="form-input w-full pl-10 pr-4 py-2.5"
               />
               <button
                 type="submit"

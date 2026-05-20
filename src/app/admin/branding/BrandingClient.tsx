@@ -99,8 +99,8 @@ export default function BrandingClient() {
 
   if (authLoading || !isAuthorized) {
     return (
-      <div className="min-h-screen bg-vintage-background flex items-center justify-center">
-        <Loader2 className="w-10 h-10 animate-spin text-vintage-primary opacity-50" />
+      <div className="min-h-screen bg-bg flex items-center justify-center">
+        <Loader2 className="w-10 h-10 animate-spin text-primary opacity-50" />
       </div>
     )
   }
@@ -108,13 +108,13 @@ export default function BrandingClient() {
   const heroBySlug = new Map(heroes.map((h) => [h.pageSlug, h]))
 
   return (
-    <div className="min-h-screen bg-vintage-background pb-20">
-      <div className="bg-white border-b border-gray-200 sticky top-0 z-30">
+    <div className="min-h-screen bg-bg pb-20">
+      <div className="admin-shell-bar">
         <div className="container-wide py-4">
           <div className="flex items-center gap-4">
             <Link
               href="/admin/inventory"
-              className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+              className="p-2 hover:bg-surface-raised rounded-full transition-colors"
             >
               <ArrowLeft className="w-6 h-6 text-text-light" />
             </Link>
@@ -137,7 +137,7 @@ export default function BrandingClient() {
 
         {loading ? (
           <div className="flex items-center justify-center py-16 opacity-50">
-            <Loader2 className="w-10 h-10 animate-spin text-vintage-primary" />
+            <Loader2 className="w-10 h-10 animate-spin text-primary" />
           </div>
         ) : (
           <div className="space-y-6">

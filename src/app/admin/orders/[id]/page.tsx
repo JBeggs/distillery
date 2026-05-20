@@ -224,7 +224,7 @@ export default function OrderDetailPage() {
 
   if (authLoading || !isAuthorized) {
     return (
-      <div className="min-h-screen bg-vintage-background flex items-center justify-center">
+      <div className="min-h-screen bg-bg flex items-center justify-center">
         <Loader2 className="w-10 h-10 animate-spin text-vintage-primary opacity-50" />
       </div>
     )
@@ -232,7 +232,7 @@ export default function OrderDetailPage() {
 
   if (loading || !order) {
     return (
-      <div className="min-h-screen bg-vintage-background flex flex-col items-center justify-center py-32">
+      <div className="min-h-screen bg-bg flex flex-col items-center justify-center py-32">
         <Loader2 className="w-12 h-12 animate-spin text-vintage-primary mb-4" />
         <p className="font-bold text-text uppercase tracking-widest text-xs">Loading order...</p>
       </div>
@@ -240,13 +240,13 @@ export default function OrderDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-vintage-background pb-20">
+    <div className="min-h-screen bg-bg pb-20">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 sticky top-0 z-30">
+      <div className="admin-shell-bar">
         <div className="container-wide py-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <Link href="/admin/orders" className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+              <Link href="/admin/orders" className="p-2 hover:bg-surface-raised rounded-full transition-colors">
                 <ArrowLeft className="w-6 h-6 text-text-light" />
               </Link>
               <div>
@@ -290,7 +290,7 @@ export default function OrderDetailPage() {
       <div className="container-wide py-8 space-y-6">
         {/* Customer & Shipping */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white rounded-xl border border-gray-100 p-6 shadow-sm">
+          <div className="admin-panel p-6 shadow-sm">
             <h2 className="font-bold text-text mb-4 flex items-center gap-2">
               <Mail className="w-4 h-4" />
               Customer
@@ -306,7 +306,7 @@ export default function OrderDetailPage() {
               </p>
             )}
           </div>
-          <div className="bg-white rounded-xl border border-gray-100 p-6 shadow-sm">
+          <div className="admin-panel p-6 shadow-sm">
             <h2 className="font-bold text-text mb-4 flex items-center gap-2">
               <MapPin className="w-4 h-4" />
               Shipping
@@ -336,7 +336,7 @@ export default function OrderDetailPage() {
 
         {/* Gumtree Collect (when split fulfillment) */}
         {order.fulfillment_split?.gumtree === 'collect' && (
-          <div className="bg-white rounded-xl border border-gray-100 p-6 shadow-sm">
+          <div className="admin-panel p-6 shadow-sm">
             <h2 className="font-bold text-text mb-4 flex items-center gap-2">
               <Package className="w-4 h-4" />
               Gumtree Items – Collect In-Store
@@ -349,7 +349,7 @@ export default function OrderDetailPage() {
 
         {/* Courier / Tracking */}
         {hasShipment && (
-          <div className="bg-white rounded-xl border border-gray-100 p-6 shadow-sm">
+          <div className="admin-panel p-6 shadow-sm">
             <h2 className="font-bold text-text mb-4 flex items-center gap-2">
               <Truck className="w-4 h-4" />
               Courier & Tracking
@@ -387,7 +387,7 @@ export default function OrderDetailPage() {
               {loadingTracking ? 'Loading...' : 'Track Shipment'}
             </button>
             {trackingInfo && (
-              <div className="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-100">
+              <div className="mt-4 p-4 bg-surface-raised rounded-lg border border-border-default">
                 <p className="text-sm font-medium text-text mb-2">
                   Status: {String((trackingInfo as any).status || (trackingInfo as any).statusDescription || '—')}
                 </p>
@@ -405,13 +405,13 @@ export default function OrderDetailPage() {
 
         {/* Update Status */}
         {order.status !== 'cancelled' && order.status !== 'delivered' && (
-          <div className="bg-white rounded-xl border border-gray-100 p-6 shadow-sm">
+          <div className="admin-panel p-6 shadow-sm">
             <h2 className="font-bold text-text mb-4">Update Status</h2>
             <div className="flex flex-wrap items-center gap-2">
               <select
                 value={newStatus}
                 onChange={(e) => setNewStatus(e.target.value)}
-                className="px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-vintage-primary"
+                className="form-input"
               >
                 <option value="">Select status</option>
                 <option value="pending">Pending</option>
@@ -432,17 +432,17 @@ export default function OrderDetailPage() {
         )}
 
         {/* Line Items */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+        <div className="admin-panel shadow-sm overflow-hidden">
           <h2 className="font-bold text-text p-6 pb-0">Order Items</h2>
           <div className="p-6 space-y-4">
             {order.items.map((item) => (
               <div
                 key={item.id}
                 className={`flex items-center gap-4 p-4 rounded-xl border ${
-                  item.cancelled ? 'bg-gray-50 border-gray-100 opacity-60' : 'bg-white border-gray-100'
+                  item.cancelled ? 'bg-surface-raised border-border-default opacity-60' : 'bg-surface border-border-default'
                 }`}
               >
-                <div className="w-16 h-16 bg-gray-50 rounded-lg overflow-hidden flex-shrink-0">
+                <div className="w-16 h-16 bg-surface-raised rounded-lg overflow-hidden flex-shrink-0">
                   {item.product_image ? (
                     <img src={item.product_image} alt="" className="w-full h-full object-cover" />
                   ) : (
@@ -485,7 +485,7 @@ export default function OrderDetailPage() {
         </div>
 
         {/* Totals */}
-        <div className="bg-white rounded-xl border border-gray-100 p-6 shadow-sm max-w-md ml-auto">
+        <div className="admin-panel p-6 shadow-sm max-w-md ml-auto">
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
               <span className="text-text-muted">Subtotal</span>
@@ -501,7 +501,7 @@ export default function OrderDetailPage() {
                 <span className="font-medium text-vintage-accent">-R{Number(order.discount).toFixed(2)}</span>
               </div>
             )}
-            <div className="flex justify-between pt-2 border-t border-gray-200">
+            <div className="flex justify-between pt-2 border-t border-border-default">
               <span className="font-bold text-text">Total</span>
               <span className="font-bold text-text text-lg">R{Number(order.total).toFixed(2)}</span>
             </div>
@@ -518,13 +518,13 @@ export default function OrderDetailPage() {
       {/* Cancel Order Modal */}
       {showCancelOrderModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
-          <div className="bg-white rounded-xl shadow-xl max-w-md w-full p-6">
+          <div className="admin-panel rounded-xl shadow-xl max-w-md w-full p-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-bold text-text">Cancel Order</h2>
               <button
                 type="button"
                 onClick={() => { setShowCancelOrderModal(false); setCancelReason('') }}
-                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                className="p-2 hover:bg-surface-raised rounded-lg transition-colors"
                 aria-label="Close"
               >
                 <X className="w-5 h-5" />
@@ -538,13 +538,13 @@ export default function OrderDetailPage() {
               onChange={(e) => setCancelReason(e.target.value)}
               placeholder="Reason for cancellation..."
               rows={3}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-vintage-primary mb-4"
+              className="form-input mb-4"
             />
             <div className="flex gap-2 justify-end">
               <button
                 type="button"
                 onClick={() => { setShowCancelOrderModal(false); setCancelReason('') }}
-                className="px-4 py-2 rounded-lg border border-gray-200 text-text hover:bg-gray-50"
+                className="px-4 py-2 rounded-lg border border-border-default text-text hover:bg-surface-raised"
               >
                 Back
               </button>

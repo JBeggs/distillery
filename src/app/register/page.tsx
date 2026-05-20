@@ -131,7 +131,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-vintage-background flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-bg flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8 animate-in fade-in duration-500">
         <div className="card p-8 shadow-xl">
           <div className="text-center mb-10">
@@ -206,7 +206,7 @@ export default function RegisterPage() {
                   autoComplete="given-name"
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-md hover:border-vintage-primary/50 transition-all focus:bg-white focus:ring-4 focus:ring-vintage-primary/10 focus:outline-none focus:border-transparent relative z-10"
+                  className="w-full pl-12 pr-4 py-3 bg-surface-raised border border-border-default rounded-md hover:border-vintage-primary/50 transition-all focus:bg-surface focus:ring-4 focus:ring-vintage-primary/10 focus:outline-none focus:border-transparent relative z-10"
                   placeholder="John"
                   required
                 />
@@ -228,7 +228,7 @@ export default function RegisterPage() {
                   autoComplete="family-name"
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-md hover:border-vintage-primary/50 transition-all focus:bg-white focus:ring-4 focus:ring-vintage-primary/10 focus:outline-none focus:border-transparent relative z-10"
+                  className="w-full pl-12 pr-4 py-3 bg-surface-raised border border-border-default rounded-md hover:border-vintage-primary/50 transition-all focus:bg-surface focus:ring-4 focus:ring-vintage-primary/10 focus:outline-none focus:border-transparent relative z-10"
                   placeholder="Doe"
                   required
                 />
@@ -250,7 +250,7 @@ export default function RegisterPage() {
                   autoComplete="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-md hover:border-vintage-primary/50 transition-all focus:bg-white focus:ring-4 focus:ring-vintage-primary/10 focus:outline-none focus:border-transparent relative z-10"
+                  className="w-full pl-12 pr-4 py-3 bg-surface-raised border border-border-default rounded-md hover:border-vintage-primary/50 transition-all focus:bg-surface focus:ring-4 focus:ring-vintage-primary/10 focus:outline-none focus:border-transparent relative z-10"
                   placeholder="+27 82 123 4567"
                   required
                 />
@@ -278,7 +278,7 @@ export default function RegisterPage() {
                   value={email}
                   onChange={(e) => handleEmailChange(e.target.value)}
                   onBlur={handleEmailBlur}
-                  className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-md hover:border-vintage-primary/50 transition-all focus:bg-white focus:ring-4 focus:ring-vintage-primary/10 focus:outline-none focus:border-transparent relative z-10"
+                  className="w-full pl-12 pr-4 py-3 bg-surface-raised border border-border-default rounded-md hover:border-vintage-primary/50 transition-all focus:bg-surface focus:ring-4 focus:ring-vintage-primary/10 focus:outline-none focus:border-transparent relative z-10"
                   placeholder="you@example.com"
                   required
                 />
@@ -302,7 +302,7 @@ export default function RegisterPage() {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-md hover:border-vintage-primary/50 transition-all focus:bg-white focus:ring-4 focus:ring-vintage-primary/10 focus:outline-none focus:border-transparent relative z-10"
+                  className="w-full pl-12 pr-4 py-3 bg-surface-raised border border-border-default rounded-md hover:border-vintage-primary/50 transition-all focus:bg-surface focus:ring-4 focus:ring-vintage-primary/10 focus:outline-none focus:border-transparent relative z-10"
                   placeholder="••••••••"
                   required
                   minLength={8}
@@ -328,7 +328,7 @@ export default function RegisterPage() {
                   type="password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-md hover:border-vintage-primary/50 transition-all focus:bg-white focus:ring-4 focus:ring-vintage-primary/10 focus:outline-none focus:border-transparent relative z-10"
+                  className="w-full pl-12 pr-4 py-3 bg-surface-raised border border-border-default rounded-md hover:border-vintage-primary/50 transition-all focus:bg-surface focus:ring-4 focus:ring-vintage-primary/10 focus:outline-none focus:border-transparent relative z-10"
                   placeholder="••••••••"
                   required
                 />
@@ -360,7 +360,7 @@ export default function RegisterPage() {
             </div>
           </form>
 
-          <div className="mt-10 pt-8 border-t border-gray-100 text-center">
+          <div className="mt-10 pt-8 border-t border-border-default text-center">
             <p className="text-text-muted">
               Already have an account?{' '}
               <Link href="/login" className="text-vintage-primary hover:text-vintage-primary-dark font-bold transition-colors underline underline-offset-4">

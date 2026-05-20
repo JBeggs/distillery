@@ -220,6 +220,17 @@ h1, h2, h3, h4, h5, h6 {
   color: rgb(var(--color-on-dark-surface) / 0.9);
 }
 
+/* Admin shell */
+.admin-shell-bar {
+  @apply bg-surface border-b border-border-default sticky top-0 z-30;
+}
+.admin-panel {
+  @apply bg-surface border border-border-default rounded-xl shadow-sm;
+}
+.admin-toolbar {
+  @apply bg-surface-raised border-t border-border-default;
+}
+
 .brand-icon-tile {
   background: var(--brand-band-gradient);
   color: rgb(var(--color-on-dark-surface));

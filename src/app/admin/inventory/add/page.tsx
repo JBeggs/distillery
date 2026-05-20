@@ -23,17 +23,17 @@ export default function AddProductPage() {
 
   if (authLoading || !isAuthorized) {
     return (
-      <div className="min-h-screen bg-vintage-background flex items-center justify-center">
+      <div className="min-h-screen bg-bg flex items-center justify-center">
         <Loader2 className="w-10 h-10 animate-spin text-vintage-primary opacity-50" />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-vintage-background">
-      <div className="bg-white border-b border-gray-200 sticky top-0 z-30">
+    <div className="min-h-screen bg-bg">
+      <div className="admin-shell-bar">
         <div className="container-wide py-4 flex items-center gap-4">
-          <Link href="/admin/inventory" className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+          <Link href="/admin/inventory" className="p-2 hover:bg-surface-raised rounded-full transition-colors">
             <ArrowLeft className="w-6 h-6 text-text-light" />
           </Link>
           <div>
@@ -44,7 +44,7 @@ export default function AddProductPage() {
       </div>
 
       <div className="container-narrow py-8">
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100">
+        <div className="admin-panel rounded-2xl shadow-xl">
           <ProductForm 
             onClose={() => router.push('/admin/inventory')} 
             onSuccess={() => router.push('/admin/inventory')}

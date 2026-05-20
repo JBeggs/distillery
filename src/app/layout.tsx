@@ -18,6 +18,7 @@ import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { CookieConsentBanner } from '@/components/layout/CookieConsentBanner'
 import { getCompany } from '@/lib/company'
+import { iconUrl } from '@/lib/icon-cache-version'
 import { resolveLocale } from '@/lib/locale'
 
 // Header/Footer/metadata all read cookies or live company data.
@@ -76,9 +77,13 @@ export async function generateMetadata(): Promise<Metadata> {
       ...(metadataBase ? { metadataBase } : {}),
       title,
       description: company.description,
-      // `/favicon.ico` is served from `src/app/favicon.ico` (App Router file convention).
       icons: {
-        apple: '/apple-touch-icon.png',
+        icon: [
+          { url: iconUrl('/icon.png'), sizes: '512x512', type: 'image/png' },
+          { url: iconUrl('/favicon.png'), sizes: '32x32', type: 'image/png' },
+          { url: iconUrl('/favicon.ico'), sizes: 'any' },
+        ],
+        apple: iconUrl('/apple-touch-icon.png'),
       },
       openGraph: {
         title,
@@ -98,9 +103,13 @@ export async function generateMetadata(): Promise<Metadata> {
       ...(metadataBase ? { metadataBase } : {}),
       title: 'Your Store',
       description: 'Discover our collection.',
-      // `/favicon.ico` is served from `src/app/favicon.ico` (App Router file convention).
       icons: {
-        apple: '/apple-touch-icon.png',
+        icon: [
+          { url: iconUrl('/icon.png'), sizes: '512x512', type: 'image/png' },
+          { url: iconUrl('/favicon.png'), sizes: '32x32', type: 'image/png' },
+          { url: iconUrl('/favicon.ico'), sizes: 'any' },
+        ],
+        apple: iconUrl('/apple-touch-icon.png'),
       },
     }
   }

@@ -4,10 +4,26 @@ import { useCallback, useEffect, useState } from 'react'
 import { Loader2, Newspaper, Save } from 'lucide-react'
 import { newsApi, getApiErrorMessage } from '@/lib/api'
 import {
+  buildAuthorOptionsFromArticles,
+  type ArticleAuthorFields,
+} from '@/lib/article-author-options'
+import {
   ARTICLE_DISPLAY_SETTING_KEYS,
   NEWS_CONTENT_COMPANY_SLUG,
 } from '@/lib/article-display-settings-keys'
 import { useToast } from '@/contexts/ToastContext'
+
+function newsContentFetchHeaders(): HeadersInit {
+  const headers: Record<string, string> = {
+    'X-Company-Slug': NEWS_CONTENT_COMPANY_SLUG,
+    'Content-Type': 'application/json',
+  }
+  if (typeof window !== 'undefined') {
+    const token = localStorage.getItem('auth_token')
+    if (token) headers.Authorization = `Bearer ${token}`
+  }
+  return headers
+}
 
 type SelectOption = { id: string; label: string }
 
@@ -101,15 +117,15 @@ export default function ArticleDisplaySettingsForm() {
   const loadOptions = useCallback(async () => {
     const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://3pillars.pythonanywhere.com/api'
 
-    const [catRes, articlesRaw, settingsRaw] = await Promise.all([
+    const [catRes, articlesRes, settingsRaw] = await Promise.all([
       fetch(`${baseUrl}/news/categories/`, {
-        headers: {
-          'X-Company-Slug': NEWS_CONTENT_COMPANY_SLUG,
-          'Content-Type': 'application/json',
-        },
+        headers: newsContentFetchHeaders(),
         cache: 'no-store',
       }),
-      newsApi.articles.list({ status: 'published' }),
+      fetch(`${baseUrl}/news/articles/?status=published`, {
+        headers: newsContentFetchHeaders(),
+        cache: 'no-store',
+      }),
       newsApi.siteSettings.list(),
     ])
 
@@ -126,29 +142,14 @@ export default function ArticleDisplaySettingsForm() {
       )
     }
 
-    const articles = Array.isArray(articlesRaw)
-      ? articlesRaw
-      : (articlesRaw as { results?: unknown[] })?.results || []
-    const authorMap = new Map<string, string>()
-    for (const article of articles as {
-      author?: { id?: string; full_name?: string; first_name?: string; last_name?: string }
-    }[]) {
-      const a = article.author
-      if (!a?.id) continue
-      const id = String(a.id)
-      if (!authorMap.has(id)) {
-        const name =
-          a.full_name?.trim() ||
-          [a.first_name, a.last_name].filter(Boolean).join(' ').trim() ||
-          `Author ${id}`
-        authorMap.set(id, name)
-      }
+    let articles: unknown[] = []
+    if (articlesRes.ok) {
+      const articlesData: unknown = await articlesRes.json()
+      articles = Array.isArray(articlesData)
+        ? articlesData
+        : (articlesData as { results?: unknown[] })?.results || []
     }
-    setAuthors(
-      [...authorMap.entries()]
-        .map(([id, label]) => ({ id, label }))
-        .sort((a, b) => a.label.localeCompare(b.label)),
-    )
+    setAuthors(buildAuthorOptionsFromArticles(articles as Parameters<typeof buildAuthorOptionsFromArticles>[0]))
 
     const settingsArr = Array.isArray(settingsRaw)
       ? settingsRaw

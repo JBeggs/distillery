@@ -5,7 +5,7 @@ import {
   getArticleDisplaySettings,
 } from '@/lib/article-display-settings'
 import { Article } from '@/lib/types'
-import { getArticleCardImageUrl } from '@/lib/image-utils'
+import { getArticleCardImageUrl, IMAGE_DIM } from '@/lib/image-utils'
 import { resolveArticleAuthorLabel } from '@/lib/article-author-options'
 import { Calendar, User, ArrowRight, Search, Newspaper } from 'lucide-react'
 import PageHero from '@/components/hero/PageHero'
@@ -85,7 +85,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
       </section>
 
       {/* Category Filter & Search */}
-      <section className="border-b border-vintage-primary/10 py-6 bg-surface/80">
+      <section className="border-b border-vintage-primary/10 py-6 bg-white/50">
         <div className="container-wide">
           {/* Search */}
           <form action="/articles" method="GET" className="mb-4">
@@ -97,7 +97,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
                 name="search"
                 defaultValue={search}
                 placeholder="Search articles..."
-                className="form-input w-full pl-10 pr-4 py-2.5"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-vintage-primary/20 bg-white text-text focus:outline-none focus:ring-2 focus:ring-vintage-primary/30 focus:border-vintage-primary"
               />
               <button
                 type="submit"
@@ -147,6 +147,10 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
                   <img
                     src={getArticleCardImageUrl(article)}
                     alt={article.title}
+                    width={IMAGE_DIM.articleCard.width}
+                    height={IMAGE_DIM.articleCard.height}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="p-5">

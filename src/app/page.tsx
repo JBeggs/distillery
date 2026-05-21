@@ -5,7 +5,7 @@ import {
   filterArticlesByDisplaySettings,
   getArticleDisplaySettings,
 } from '@/lib/article-display-settings'
-import { Article, Product } from '@/lib/types'
+import { Product } from '@/lib/types'
 import HomeArticlesSection from '@/components/home/HomeArticlesSection'
 import ProductCard from '@/components/products/ProductCard'
 import SafeImage from '@/components/media/SafeImage'
